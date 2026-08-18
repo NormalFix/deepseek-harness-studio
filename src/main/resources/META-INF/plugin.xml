@@ -1,0 +1,33 @@
+<idea-plugin>
+  <id>com.dsh.studio.panel</id>
+  <name>DeepSeek Harness Panel</name>
+  <vendor>dsh-local</vendor>
+
+  <description><![CDATA[
+    Embeds the DeepSeek Harness web UI inside an Android Studio tool window
+    and manages its backend server (dsh web). The embedded panel is the real
+    web app, so every feature is identical to the browser version.
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <idea-version since-build="261" until-build="261.*"/>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow
+        id="DeepSeekHarness"
+        anchor="right"
+        icon="AllIcons.Actions.Webhook"
+        factoryClass="com.dsh.studio.DshToolWindowFactory"
+        secondary="false"/>
+
+    <applicationService serviceImplementation="com.dsh.studio.DshSettings"/>
+    <applicationService serviceImplementation="com.dsh.studio.DshServerManager"/>
+
+    <applicationConfigurable
+        parentId="tools"
+        instance="com.dsh.studio.DshSettingsConfigurable"
+        id="com.dsh.studio.settings"
+        displayName="DeepSeek Harness"/>
+  </extensions>
+</idea-plugin>
